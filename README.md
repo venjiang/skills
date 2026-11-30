@@ -1,12 +1,12 @@
 # Skills
 
-A collection of reusable development skills. The repository currently includes a Zig development skill, and can grow to include other focused skills over time.
+A collection of reusable development skills.
 
 ## Supported Tools
 
-The skills in this repository use the standard `SKILL.md` folder format and are not tied to a single coding agent.
+`zig-dev` uses the standard `SKILL.md` format. The `dev` workflow uses a Codex subagent.
 
-Verified install targets:
+Verified install targets for `zig-dev`:
 
 | Tool | skills CLI agent name |
 | --- | --- |
@@ -40,6 +40,7 @@ Use the all-agent command below to install into every supported target detected 
 ## Skills
 
 - `zig-dev`: Zig 0.16 and 0.17 development guidance for source files, build files, tests, C interop, cross-compilation, and migration.
+- `dev`: Plan, implement, verify, and review code changes within the confirmed scope. The Codex subagent `scope_reviewer` checks key paths when an independent check is needed.
 
 ### `zig-dev`
 
@@ -55,6 +56,21 @@ Use this skill when working with:
 
 The skill selects version-specific guidance from the project's toolchain requirements and the actual compiler version.
 Skill support for both versions does not require each project to support both versions.
+
+## Install `dev` for Codex
+
+From the root of this repository, copy the skill and the subagent into the default Codex directories.
+
+```bash
+mkdir -p ~/.codex/skills/dev/agents ~/.codex/agents
+cp skills/dev/SKILL.md ~/.codex/skills/dev/
+cp skills/dev/agents/openai.yaml ~/.codex/skills/dev/agents/
+cp agents/scope_reviewer.toml ~/.codex/agents/
+```
+
+Use `/skills` in Codex to find **Development and Review**. Type `$dev` in a project session to select the skill.
+The main session calls `scope_reviewer` when a change needs an independent check.
+Reference `dev` in your global `AGENTS.md` to use it by default for matching tasks.
 
 ## Install `zig-dev`
 
