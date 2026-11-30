@@ -4,7 +4,7 @@ description: >-
   Implement, fix, and review code within the confirmed scope. Use for changes to observable behavior,
   caller contracts, or shared state, and for reviews of those changes.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Development and Review

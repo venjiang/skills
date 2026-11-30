@@ -69,10 +69,10 @@ Use `--agent codex`, `--agent claude-code`, or `--agent opencode` to select a to
 Use `--agent '*'` to install to all supported tools. Add `-g` to use the skill across projects.
 For a local checkout, run `npx skills add . --skill dev` from the repository root.
 
-Use the `v0.3.0` tag to install a fixed release.
+Use the `v0.3.1` tag to install a fixed release.
 
 ```bash
-npx skills add https://github.com/venjiang/skills/tree/v0.3.0 --skill dev
+npx skills add https://github.com/venjiang/skills/tree/v0.3.1 --skill dev
 ```
 
 ### Optional Codex subagent
@@ -82,7 +82,7 @@ The skill uses the project's instructions and the tools available in your agent.
 
 ```bash
 mkdir -p ~/.codex/agents
-curl -fsSL https://raw.githubusercontent.com/venjiang/skills/v0.3.0/agents/scope_reviewer.toml -o ~/.codex/agents/scope_reviewer.toml
+curl -fsSL https://raw.githubusercontent.com/venjiang/skills/v0.3.1/agents/scope_reviewer.toml -o ~/.codex/agents/scope_reviewer.toml
 ```
 
 From a local checkout, copy `agents/scope_reviewer.toml` to `~/.codex/agents/`.
@@ -172,6 +172,7 @@ https://www.skills.sh/venjiang/skills/zig-dev
 
 ## Releases
 
+- `v0.3.1`: Checks evidence for each affected entry point before a review passes.
 - `v0.3.0`: Adds the first versioned release of `dev`, with support for multiple coding agents.
 - `v0.2.0`: Adds Zig `0.17` guidance and version-specific toolchain selection while retaining Zig `0.16` support.
 - `v0.1.5`: Pins agent install commands and refines skills.sh repository grouping metadata.
