@@ -4,7 +4,7 @@ A collection of reusable development skills.
 
 ## Supported Tools
 
-`zig-dev` uses the standard `SKILL.md` format. The `dev` workflow uses a Codex subagent.
+Both skills use the standard `SKILL.md` format. `dev` can also use a dedicated Codex subagent.
 
 Verified install targets for `zig-dev`:
 
@@ -40,7 +40,7 @@ Use the all-agent command below to install into every supported target detected 
 ## Skills
 
 - `zig-dev`: Zig 0.16 and 0.17 development guidance for source files, build files, tests, C interop, cross-compilation, and migration.
-- `dev`: Plan, implement, verify, and review code changes within the confirmed scope. The Codex subagent `scope_reviewer` checks key paths when an independent check is needed.
+- `dev`: Plan, implement, verify, and review code changes within the confirmed scope.
 
 ### `zig-dev`
 
@@ -57,20 +57,36 @@ Use this skill when working with:
 The skill selects version-specific guidance from the project's toolchain requirements and the actual compiler version.
 Skill support for both versions does not require each project to support both versions.
 
-## Install `dev` for Codex
+## Install `dev`
 
-From the root of this repository, copy the skill and the subagent into the default Codex directories.
+Install `dev` from the latest `main` branch.
 
 ```bash
-mkdir -p ~/.codex/skills/dev/agents ~/.codex/agents
-cp skills/dev/SKILL.md ~/.codex/skills/dev/
-cp skills/dev/agents/openai.yaml ~/.codex/skills/dev/agents/
-cp agents/scope_reviewer.toml ~/.codex/agents/
+npx skills add venjiang/skills --skill dev
 ```
 
+Use `--agent codex`, `--agent claude-code`, or `--agent opencode` to select a tool.
+Use `--agent '*'` to install to all supported tools. Add `-g` to use the skill across projects.
+For a local checkout, run `npx skills add . --skill dev` from the repository root.
+
+Use the `v0.3.0` tag to install a fixed release.
+
+```bash
+npx skills add https://github.com/venjiang/skills/tree/v0.3.0 --skill dev
+```
+
+### Optional Codex subagent
+
+The skill uses the project's instructions and the tools available in your agent.
+`scope_reviewer` gives Codex a dedicated role for independent checks. Install it separately from the skill.
+
+```bash
+mkdir -p ~/.codex/agents
+curl -fsSL https://raw.githubusercontent.com/venjiang/skills/v0.3.0/agents/scope_reviewer.toml -o ~/.codex/agents/scope_reviewer.toml
+```
+
+From a local checkout, copy `agents/scope_reviewer.toml` to `~/.codex/agents/`.
 Use `/skills` in Codex to find **Development and Review**. Type `$dev` in a project session to select the skill.
-The main session calls `scope_reviewer` when a change needs an independent check.
-Reference `dev` in your global `AGENTS.md` to use it by default for matching tasks.
 
 ## Install `zig-dev`
 
@@ -156,7 +172,8 @@ https://www.skills.sh/venjiang/skills/zig-dev
 
 ## Releases
 
-- `v0.2.0`: Current recommended release. Adds Zig `0.17` guidance and version-specific toolchain selection while retaining Zig `0.16` support.
+- `v0.3.0`: Adds the first versioned release of `dev`, with support for multiple coding agents.
+- `v0.2.0`: Adds Zig `0.17` guidance and version-specific toolchain selection while retaining Zig `0.16` support.
 - `v0.1.5`: Pins agent install commands and refines skills.sh repository grouping metadata.
 - `v0.1.4`: Updates repository docs and skill metadata after the Zig `0.16` C interop refinements.
 - `v0.1.3`: Adds C enum wrapper mapping guidance and validates translated C enum handling.
