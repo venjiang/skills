@@ -39,23 +39,19 @@ Use the all-agent command below to install into every supported target detected 
 
 ## Skills
 
-- `zig-dev`: Zig 0.16 and 0.17 development guidance for source files, build files, tests, C interop, cross-compilation, and migration.
+- `zig-dev`: Zig 0.16 and 0.17 migrations, toolchain diagnostics, complex builds, and C interop.
 - `dev`: Plan, implement, verify, and review code changes within the confirmed scope.
 
 ### `zig-dev`
 
-Use this skill when working with:
+Use `zig-dev` for Zig 0.16 and 0.17 issues that depend on the toolchain.
 
-- `.zig` source files
-- `build.zig` and `build.zig.zon`
-- Zig tests and build failures
-- C interop with `b.addTranslateC`, the external `translate_c` package, C ABI types, and `zig cc`
-- Cross-compilation, WASM, and embedded targets
-- Zig 0.15 to 0.16 migration issues
-- Zig 0.16 to 0.17 migration issues
+- Port code from 0.15 to 0.16 or from 0.16 to 0.17.
+- Diagnose standard library mismatches and trace compiler errors.
+- Resolve build graph dependencies, C header translation, ABI mismatches, and cross-target failures.
 
-The skill selects version-specific guidance from the project's toolchain requirements and the actual compiler version.
-Skill support for both versions does not require each project to support both versions.
+The skill checks the project toolchain and selects the relevant reference.
+Skip it for routine edits, formatting, and ordinary test runs.
 
 ## Install `dev`
 

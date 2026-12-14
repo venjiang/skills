@@ -1,4 +1,4 @@
 interface:
   display_name: "Zig Dev"
-  short_description: "Zig 0.16/0.17 builds, tests, interop, and porting"
-  default_prompt: "Use $zig-dev to select the project toolchain and resolve a Zig 0.16 or 0.17 development issue."
+  short_description: "Zig 0.16/0.17 migrations, build issues, and C ABI"
+  default_prompt: "Use $zig-dev to check the project toolchain and diagnose this Zig compatibility, build, or interop issue."

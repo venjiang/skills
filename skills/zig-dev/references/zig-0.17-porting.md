@@ -1,17 +1,8 @@
 # Zig 0.17 Porting
 
-Use this for migrations from Zig `0.16` to `0.17` and for version-dependent failures on `0.17`.
-Use the `ZIG` executable selected in `SKILL.md` for every command below.
-
-## Establish The Version Boundary
-
-Run `"$ZIG" version` and `"$ZIG" env` before applying a migration rule.
-Read the installed `std_dir` for the exact API in that compiler release.
+Use this reference for Zig `0.16` to `0.17` migrations and version-specific errors.
 The [official Zig 0.17 release notes](https://ziglang.org/download/0.17.0/release-notes.html) describe the release-level changes.
 For development builds, also inspect the installed compiler's documentation and diagnostics.
-
-Keep `0.16` projects on their declared version unless the task requests an upgrade.
-Do not apply `0.17` replacements throughout a repository during an unrelated fix.
 
 ## Language Changes
 
@@ -59,17 +50,3 @@ Check the installed declaration before replacing I/O, networking, process, or al
 Zig `0.17` introduces `std.heap.SafeAllocator` and deprecates `std.heap.DebugAllocator` and `std.heap.Check`.
 Do not replace a working allocator during unrelated maintenance.
 For allocator work, check initialization, ownership, and deinitialization against the selected standard library.
-
-## Validation
-
-Run the relevant commands with the selected compiler:
-
-```bash
-"$ZIG" fmt --check build.zig src
-"$ZIG" build
-"$ZIG" build test
-```
-
-For a project that promises `0.16` and `0.17` support, run the same relevant checks with both compilers.
-Use separate cache and output directories. Record compiler versions with the results.
-An `ast-check` pass verifies syntax only. It does not prove build API or runtime compatibility.

@@ -1,8 +1,7 @@
 # Build System
 
-Use this when editing `build.zig`, `build.zig.zon`, modules, tests, build options, package fetching, or build failures.
-
-Use the `ZIG` executable selected in `SKILL.md` for every command below.
+Use this reference for module dependencies, generated options, and version-specific argument forwarding.
+Check the affected step with `"$ZIG" build <step> --summary all` to see which dependencies ran.
 
 ## Shared Zig 0.16 And 0.17 Build Shape
 
@@ -91,12 +90,3 @@ For `build.zig.zon` in Zig `0.16` and `0.17`:
 - Add dependencies with `"$ZIG" fetch --save <url>` when possible.
 - `"$ZIG" build --fetch` fetches dependency trees without compiling the project.
 - `.paths` should list only files needed for the package hash and consumption.
-
-## Validation
-
-- `"$ZIG" build`
-- `"$ZIG" build test`
-- `"$ZIG" build --help`
-- `"$ZIG" build --summary all` when build graph behavior matters.
-- `"$ZIG" fmt --check build.zig <changed .zig files>`
-- `"$ZIG" ast-check build.zig` for syntax-level checks.

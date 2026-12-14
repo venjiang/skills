@@ -1,27 +1,6 @@
 # Zig 0.16 Porting
 
-Use this for Zig `0.15` to `0.16` migrations, old stdlib API errors, `std.Io` adoption, `@Type` removal, `@cImport` migration, and `build.zig.zon` package errors.
-
-This reference targets `0.16`. For `0.17`, also read `zig-0.17-porting.md` and select the C translation route in `c-interop.md`.
-Use the `ZIG` executable selected in `SKILL.md` for every command below.
-
-Check migration guidance against the selected compiler. Run `"$ZIG" env` and inspect local stdlib source when an API detail matters.
-
-## Local Documentation First
-
-```bash
-"$ZIG" version
-"$ZIG" env
-```
-
-Use `"$ZIG" env` to find:
-
-- `.std_dir`: local standard library source.
-- `.lib_dir`: Zig library directory.
-- `.version`: active compiler version.
-
-Prefer local source and `"$ZIG" build` diagnostics over web snippets.
-`"$ZIG" std` starts local documentation in a browser. Use it only when opening a local browser is appropriate.
+Use this reference for Zig `0.15` to `0.16` migrations. For the next upgrade, see [Zig 0.17](zig-0.17-porting.md).
 
 ## Quick Migration Checks
 
@@ -178,11 +157,3 @@ Use `"$ZIG" build --fetch` to fetch dependency trees without compiling.
 | deprecated `@cImport` / `@cInclude` in touched C interop code | C translation moved to build system | Use `b.addTranslateC` and import the translated module with `@import("c")` |
 | old global args/env helpers | process API migration | Thread `std.process.Init` or `std.process.Init.Minimal` through entrypoint |
 | `@Type` compile failures | Builtin removed | Use specific builtins such as `@Int`, `@Struct`, `@Pointer`, `@Fn`, `@Tuple` |
-
-## Validation
-
-- After migration: `"$ZIG" fmt --check <changed files>`.
-- For syntax-level migration: `"$ZIG" ast-check <file>`.
-- For project behavior: `"$ZIG" build test`.
-- For hanging tests: `"$ZIG" build test --test-timeout 500ms`.
-- For package manifest changes: `"$ZIG" build --fetch` followed by `"$ZIG" build`.
