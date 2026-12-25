@@ -4,7 +4,7 @@ A collection of reusable development skills.
 
 ## Supported Tools
 
-Both skills use the standard `SKILL.md` format. `dev` can also use a dedicated Codex subagent.
+`zig-dev` uses the standard `SKILL.md` format.
 
 Verified install targets for `zig-dev`:
 
@@ -39,9 +39,6 @@ Use the all-agent command below to install into every supported target detected 
 
 ## Skills
 
-- `zig-dev`: Zig 0.16 and 0.17 migrations, toolchain diagnostics, complex builds, and C interop.
-- `dev`: Plan, implement, verify, and review code changes within the confirmed scope.
-
 ### `zig-dev`
 
 Use `zig-dev` for Zig 0.16 and 0.17 issues that depend on the toolchain.
@@ -53,28 +50,9 @@ Use `zig-dev` for Zig 0.16 and 0.17 issues that depend on the toolchain.
 The skill checks the project toolchain and selects the relevant reference.
 Skip it for routine edits, formatting, and ordinary test runs.
 
-## Install `dev`
+## Optional Codex subagent
 
-Install `dev` from the latest `main` branch.
-
-```bash
-npx skills add venjiang/skills --skill dev
-```
-
-Use `--agent codex`, `--agent claude-code`, or `--agent opencode` to select a tool.
-Use `--agent '*'` to install to all supported tools. Add `-g` to use the skill across projects.
-For a local checkout, run `npx skills add . --skill dev` from the repository root.
-
-Use the `v0.3.1` tag to install a fixed release.
-
-```bash
-npx skills add https://github.com/venjiang/skills/tree/v0.3.1 --skill dev
-```
-
-### Optional Codex subagent
-
-The skill uses the project's instructions and the tools available in your agent.
-`scope_reviewer` gives Codex a dedicated role for independent checks. Install it separately from the skill.
+`scope_reviewer` gives Codex a dedicated role for independent checks. Install it separately.
 
 ```bash
 mkdir -p ~/.codex/agents
@@ -82,7 +60,6 @@ curl -fsSL https://raw.githubusercontent.com/venjiang/skills/v0.3.1/agents/scope
 ```
 
 From a local checkout, copy `agents/scope_reviewer.toml` to `~/.codex/agents/`.
-Use `/skills` in Codex to find **Development and Review**. Type `$dev` in a project session to select the skill.
 
 ## Install `zig-dev`
 
